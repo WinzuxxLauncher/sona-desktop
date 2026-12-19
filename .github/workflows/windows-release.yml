@@ -33,5 +33,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate the app build variables
+        shell: pwsh
+        run: |
+          if (-not $env:NEXT_PUBLIC_SUPABASE_URL) { throw 'Set the NEXT_PUBLIC_SUPABASE_URL repository variable.' }
+          if (-not $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) { throw 'Set the NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY repository variable.' }
+
+      - name: Verify the release tag matches package.json
+        shell: pwsh
+        run: |
+          $tagVersion = $env:GITHUB_REF_NAME -replace '^v', ''
+          $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($tagVersion -ne $packageVersion) { throw "Tag $tagVersion does not match package version $packageVersion." }
+
       - name: Build and publish the Windows installer
         run: pnpm desktop:win

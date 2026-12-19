@@ -30,7 +30,7 @@ module.exports = {
   ],
   asar: true,
   npmRebuild: false,
-  publish: [{ provider: 'github', owner: releaseOwner, repo: releaseRepo, private: false }],
+  publish: [{ provider: 'github', owner: releaseOwner, repo: releaseRepo, private: false, releaseType: 'release' }],
   win: {
     target: [{ target: 'nsis', arch: ['x64'] }],
     icon: 'build/sona.ico',
