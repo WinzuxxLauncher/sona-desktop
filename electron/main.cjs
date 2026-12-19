@@ -97,9 +97,10 @@ function configureAutoUpdates() {
 
   try {
     const updateConfig = JSON.parse(fs.readFileSync(updateConfigPath, 'utf8'))
-    const updateUrl = new URL(updateConfig.url)
-    if (updateUrl.protocol !== 'https:') throw new Error('The update feed must use HTTPS.')
-    autoUpdater.setFeedURL({ provider: 'generic', url: `${updateUrl.toString().replace(/\/+$/, '')}/` })
+    if (updateConfig.provider !== 'github' || !updateConfig.owner || !updateConfig.repo || updateConfig.private !== false) {
+      throw new Error('The public GitHub release feed is not configured.')
+    }
+    autoUpdater.setFeedURL(updateConfig)
   } catch (error) {
     console.warn('[Sona] Update feed is not configured:', error.message)
     return

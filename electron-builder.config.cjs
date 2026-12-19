@@ -1,15 +1,5 @@
-const updateFeed = process.env.SONA_UPDATE_URL?.trim()
-
-if (!updateFeed) {
-  throw new Error('Set SONA_UPDATE_URL to the public HTTPS folder that hosts latest.yml and the installer.')
-}
-
-const parsedUpdateFeed = new URL(updateFeed)
-if (parsedUpdateFeed.protocol !== 'https:' || parsedUpdateFeed.username || parsedUpdateFeed.password || parsedUpdateFeed.search || parsedUpdateFeed.hash) {
-  throw new Error('SONA_UPDATE_URL must be a public HTTPS directory URL without credentials, query, or fragment.')
-}
-
-const updateUrl = `${parsedUpdateFeed.toString().replace(/\/+$/, '')}/`
+const releaseOwner = 'winzuxxlauncher'
+const releaseRepo = 'sona-desktop'
 
 module.exports = {
   appId: 'app.sona.desktop',
@@ -40,7 +30,7 @@ module.exports = {
   ],
   asar: true,
   npmRebuild: false,
-  publish: [{ provider: 'generic', url: updateUrl }],
+  publish: [{ provider: 'github', owner: releaseOwner, repo: releaseRepo, private: false }],
   win: {
     target: [{ target: 'nsis', arch: ['x64'] }],
     icon: 'build/sona.ico',
