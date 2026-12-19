@@ -9,6 +9,8 @@
 
 # production
 /build
+/release/
+/dist/
 
 # debug
 npm-debug.log*

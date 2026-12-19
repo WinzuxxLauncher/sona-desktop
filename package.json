@@ -2,11 +2,15 @@
   "name": "my-project",
   "version": "0.1.0",
   "private": true,
+  "description": "Музыкальные комнаты Sona для совместного прослушивания.",
+  "author": "Sona",
+  "main": "electron/main.cjs",
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "desktop:win": "node scripts/build-desktop.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -15,6 +19,7 @@
     "@vercel/analytics": "1.6.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "electron-updater": "^6.8.11",
     "lucide-react": "^1.16.0",
     "next": "16.4.6",
     "react": "^19",
@@ -29,6 +34,9 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
     "postcss": "^8.5",
     "tailwindcss": "^4.3.3",
     "typescript": "5.7.3"

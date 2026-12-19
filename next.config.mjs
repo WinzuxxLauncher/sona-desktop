@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.SONA_DESKTOP_BUILD === 'true' ? { output: 'standalone' } : {}),
   images: {
     unoptimized: true,
   },
