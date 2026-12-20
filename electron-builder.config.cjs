@@ -1,6 +1,3 @@
-const releaseOwner = 'winzuxxlauncher'
-const releaseRepo = 'sona-desktop'
-
 module.exports = {
   appId: 'app.sona.desktop',
   productName: 'Sona',
@@ -30,7 +27,6 @@ module.exports = {
   ],
   asar: true,
   npmRebuild: false,
-  publish: [{ provider: 'github', owner: releaseOwner, repo: releaseRepo, private: false, releaseType: 'release' }],
   win: {
     target: [{ target: 'nsis', arch: ['x64'] }],
     icon: 'build/sona.ico',

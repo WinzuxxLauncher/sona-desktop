@@ -13,5 +13,9 @@ run('pnpm', ['run', 'build'], { ...process.env, SONA_DESKTOP_BUILD: 'true' })
 run(process.execPath, ['scripts/create-desktop-icon.cjs'])
 run(process.execPath, ['scripts/create-update-config.cjs'])
 
-const publishArgs = process.env.GH_TOKEN ? ['--publish', 'always'] : ['--publish', 'never']
-run('pnpm', ['exec', 'electron-builder', '--config', 'electron-builder.config.cjs', '--win', 'nsis', '--x64', ...publishArgs])
+run('pnpm', ['exec', 'electron-builder', '--config', 'electron-builder.config.cjs', '--win', 'nsis', '--x64', '--publish', 'never'])
+run(process.execPath, ['scripts/create-release-metadata.cjs'])
+
+if (process.env.GH_TOKEN) {
+  run(process.execPath, ['scripts/publish-github-release.cjs'])
+}
